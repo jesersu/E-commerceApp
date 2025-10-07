@@ -1,0 +1,126 @@
+import { createTheme } from '@mui/material/styles';
+
+const theme = createTheme({
+  palette: {
+    primary: {
+      main: '#5FB381',
+      light: '#7BC99C',
+      dark: '#4A9B6E',
+      contrastText: '#FFFFFF',
+    },
+    secondary: {
+      main: '#2C3E50',
+      light: '#6C757D',
+      dark: '#1A252F',
+      contrastText: '#FFFFFF',
+    },
+    background: {
+      default: '#FFFFFF',
+      paper: '#F8F9FA',
+    },
+    text: {
+      primary: '#2C3E50',
+      secondary: '#6C757D',
+      disabled: '#ADB5BD',
+    },
+    grey: {
+      50: '#F8F9FA',
+      100: '#F1F3F5',
+      200: '#E9ECEF',
+      300: '#DEE2E6',
+      400: '#CED4DA',
+      500: '#ADB5BD',
+      600: '#6C757D',
+      700: '#495057',
+      800: '#343A40',
+      900: '#212529',
+    },
+    divider: '#E9ECEF',
+  },
+  typography: {
+    fontFamily: '"Montserrat", "Roboto", "Helvetica", "Arial", sans-serif',
+    h1: {
+      fontFamily: '"Playfair Display", "Georgia", serif',
+      fontWeight: 700,
+      fontSize: '3.5rem',
+      lineHeight: 1.2,
+      letterSpacing: '-0.02em',
+    },
+    h2: {
+      fontFamily: '"Playfair Display", "Georgia", serif',
+      fontWeight: 700,
+      fontSize: '2.75rem',
+      lineHeight: 1.3,
+      letterSpacing: '-0.01em',
+    },
+    h3: {
+      fontFamily: '"Playfair Display", "Georgia", serif',
+      fontWeight: 600,
+      fontSize: '2rem',
+      lineHeight: 1.4,
+    },
+    h4: {
+      fontFamily: '"Montserrat", sans-serif',
+      fontWeight: 600,
+      fontSize: '1.5rem',
+      lineHeight: 1.4,
+    },
+    h5: {
+      fontFamily: '"Montserrat", sans-serif',
+      fontWeight: 600,
+      fontSize: '1.25rem',
+      lineHeight: 1.5,
+    },
+    h6: {
+      fontFamily: '"Montserrat", sans-serif',
+      fontWeight: 600,
+      fontSize: '1rem',
+      lineHeight: 1.5,
+    },
+    body1: {
+      fontSize: '1rem',
+      lineHeight: 1.7,
+    },
+    body2: {
+      fontSize: '0.875rem',
+      lineHeight: 1.6,
+    },
+    button: {
+      fontWeight: 600,
+      textTransform: 'none',
+      letterSpacing: '0.02em',
+    },
+  },
+  shape: {
+    borderRadius: 8,
+  },
+  shadows: [
+    'none',
+    '0px 2px 4px rgba(0, 0, 0, 0.05)',
+    '0px 4px 8px rgba(0, 0, 0, 0.08)',
+    '0px 8px 16px rgba(0, 0, 0, 0.1)',
+    '0px 12px 24px rgba(0, 0, 0, 0.12)',
+    '0px 16px 32px rgba(0, 0, 0, 0.14)',
+    '0px 20px 40px rgba(0, 0, 0, 0.16)',
+    '0px 24px 48px rgba(0, 0, 0, 0.18)',
+    '0px 2px 4px rgba(0, 0, 0, 0.05)',
+    '0px 4px 8px rgba(0, 0, 0, 0.08)',
+    '0px 8px 16px rgba(0, 0, 0, 0.1)',
+    '0px 12px 24px rgba(0, 0, 0, 0.12)',
+    '0px 16px 32px rgba(0, 0, 0, 0.14)',
+    '0px 20px 40px rgba(0, 0, 0, 0.16)',
+    '0px 24px 48px rgba(0, 0, 0, 0.18)',
+    '0px 2px 4px rgba(0, 0, 0, 0.05)',
+    '0px 4px 8px rgba(0, 0, 0, 0.08)',
+    '0px 8px 16px rgba(0, 0, 0, 0.1)',
+    '0px 12px 24px rgba(0, 0, 0, 0.12)',
+    '0px 16px 32px rgba(0, 0, 0, 0.14)',
+    '0px 20px 40px rgba(0, 0, 0, 0.16)',
+    '0px 24px 48px rgba(0, 0, 0, 0.18)',
+    '0px 2px 4px rgba(0, 0, 0, 0.05)',
+    '0px 4px 8px rgba(0, 0, 0, 0.08)',
+    '0px 8px 16px rgba(0, 0, 0, 0.1)',
+  ],
+});
+
+export default theme;
