@@ -90,7 +90,7 @@ export default function Navigation({ currentPage, onNavigate }: NavigationProps)
                 fontWeight: currentPage === 'invitations' || currentPage === 'product-detail' ? 600 : 500,
               }}
             >
-              Invitations
+              Invitaciones
             </NavButton>
             <NavButton
               onClick={() => onNavigate('contact')}
@@ -99,7 +99,7 @@ export default function Navigation({ currentPage, onNavigate }: NavigationProps)
                 fontWeight: currentPage === 'contact' ? 600 : 500,
               }}
             >
-              Contact Us
+              Contactanos
             </NavButton>
           </Stack>
 

@@ -50,11 +50,11 @@ const IconWrapper = styled(Box)(({ theme }) => ({
 }));
 
 const categories = [
-  { icon: ConnectWithoutContactOutlinedIcon, title: 'Wedding', subtitle: 'Invitations' },
-  { icon: BusinessCenterOutlinedIcon, title: 'Business', subtitle: 'Invitations' },
-  { icon: CakeOutlinedIcon, title: 'Birthday', subtitle: 'Invitations' },
-  { icon: CardGiftcardOutlinedIcon, title: 'Christmas', subtitle: 'Cards' },
-  { icon: CelebrationOutlinedIcon, title: 'Other', subtitle: '' },
+  { icon: ConnectWithoutContactOutlinedIcon, title: 'Matrimonios', subtitle: 'Invitación' },
+  { icon: BusinessCenterOutlinedIcon, title: 'Negocios', subtitle: 'Invitación' },
+  { icon: CakeOutlinedIcon, title: 'Cumpleaños', subtitle: 'Invitación' },
+  { icon: CardGiftcardOutlinedIcon, title: 'Navidad', subtitle: 'Cards' },
+  { icon: CelebrationOutlinedIcon, title: 'Otros', subtitle: 'Dinos tú' },
 ];
 
 interface CategoriesSectionProps {
@@ -85,7 +85,7 @@ export default function CategoriesSection({ onCategorySelect }: CategoriesSectio
             animation: 'fadeIn 0.8s ease-out',
           }}
         >
-          Effortless Online Invitations and RSVP Tracking
+          Tenemos la invitación perfecta para cada ocasión
         </Typography>
         <Typography
           variant="body1"
@@ -99,7 +99,7 @@ export default function CategoriesSection({ onCategorySelect }: CategoriesSectio
             animation: 'fadeIn 1s ease-out 0.2s backwards',
           }}
         >
-          Deliver elegant online invitations directly to all of your friends and family with Invitaciones PRO. Whether you want to upload your own custom design or tailor one of our exclusive designer suites, every invitation is delivered complete with personalized digital envelope, liner, stamp and RSVP tracking.
+          Envia invitaciones digitales personalizadas para bodas, cumpleaños, eventos empresariales y más. Explora nuestras categorías y encuentra el diseño ideal para tu ocasión especial.
         </Typography>
 
         <Stack
@@ -145,7 +145,7 @@ export default function CategoriesSection({ onCategorySelect }: CategoriesSectio
                     },
                   }}
                 >
-                  View Designs
+                  Ver Diseños
                   <ChevronRightOutlinedIcon 
                     sx={{ 
                       fontSize: '1rem', 

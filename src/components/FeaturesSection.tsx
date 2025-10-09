@@ -4,9 +4,9 @@ import PaletteOutlinedIcon from '@mui/icons-material/PaletteOutlined';
 import PlaylistAddCheckOutlinedIcon from '@mui/icons-material/PlaylistAddCheckOutlined';
 import ChatBubbleOutlinedIcon from '@mui/icons-material/ChatBubbleOutlined';
 import TaskOutlinedIcon from '@mui/icons-material/TaskOutlined';
-import FeaturedPlayListOutlinedIcon from '@mui/icons-material/FeaturedPlayListOutlined';
-import EventNoteOutlinedIcon from '@mui/icons-material/EventNoteOutlined';
+import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
 import AlarmOutlinedIcon from '@mui/icons-material/AlarmOutlined';
+import VideoIcon from '@mui/icons-material/MovieOutlined';
 
 const FeatureBox = styled(Box)(({ theme }) => ({
   textAlign: 'center',
@@ -48,43 +48,43 @@ const IconWrapper = styled(Box)(({ theme }) => ({
 const features = [
   {
     icon: PaletteOutlinedIcon,
-    title: 'Personalization',
-    description: 'Select a design curated from our community of renowned designers, then update font, color, photos, layout, and more to make it your own.',
+    title: 'Tus Fotos y Estilo',
+    description: 'Danos las fotos y el estilo que deseas y nosotros nos encargamos del resto. ¡Crea una invitación única y personalizada!',
   },
   {
     icon: PlaylistAddCheckOutlinedIcon,
-    title: 'Importing Guest List',
-    description: 'Easily import contacts from a spreadsheet, directly from your email, or by using your Invitaciones PRO address book.',
+    title: 'Personas importantes',
+    description: 'Es momento de presumir a nuestros padres y padrinos en las invitaciones. ¡Haz que se sientan especiales!',
   },
   {
     icon: ChatBubbleOutlinedIcon,
-    title: 'Messaging',
-    description: 'Stay connected with your guests through easy-to-use messaging that is perfect for last-minute updates and check-ins.',
+    title: 'Mensaje',
+    description: 'Una forma de mandar un mensaje personalizado a nuestros invitados, haciendo que se sientan aún más especiales.',
   },
   {
     icon: TaskOutlinedIcon,
-    title: 'Address Validation',
-    description: 'Prior to being sent, each email address will be automatically verified to ensure optimal delivery and minimize bouncebacks.',
+    title: 'Confirmación de Asistencia',
+    description: 'Nuestros invitados podran aceptar o rechazar la invitación de manera fácil y rápida.',
+  },
+  // {
+  //   icon: TaskOutlinedIcon,
+  //   title: 'Track RSVPs',
+  //   description: "View 'Yes' and 'No' responses, open rates, and survey responses in real-time. RSVP collection has never been so easy.",
+  // },
+  {
+    icon: LocationOnOutlinedIcon,
+    title: 'Google Maps',
+    description: 'Incluye un mapa interactivo de Google Maps para que tus invitados puedan encontrar la ubicación del evento fácilmente.',
   },
   {
-    icon: TaskOutlinedIcon,
-    title: 'Track RSVPs',
-    description: "View 'Yes' and 'No' responses, open rates, and survey responses in real-time. RSVP collection has never been so easy.",
-  },
-  {
-    icon: FeaturedPlayListOutlinedIcon,
-    title: 'Survey Questions',
-    description: '"Chicken or fish?" "Do you have a song request?" You can easily collect all the information you want—no matter the question.',
-  },
-  {
-    icon: EventNoteOutlinedIcon,
-    title: 'Daily Updates',
-    description: 'Opt to receive emails with the updates that are most important to you, from RSVP notifications to daily open rate summaries.',
+    icon: VideoIcon,
+    title: 'Video',
+    description: 'Algunos de nuestros disenos incluyen un espacio para que puedas agregar un video especial, como tu canción favorita o un mensaje personal.',
   },
   {
     icon: AlarmOutlinedIcon,
-    title: 'Auto-Reminders',
-    description: 'Schedule and send reminders to subsets of your guest list to alert them of an upcoming RSVP deadline or event date.',
+    title: 'Cuenta Regresiva',
+    description: 'Agrega una cuenta regresiva para crear anticipación y emoción para tu evento especial.',
   },
 ];
 
@@ -101,7 +101,8 @@ export default function FeaturesSection() {
             animation: 'fadeIn 0.8s ease-out',
           }}
         >
-          Powerful Features to Fully Customize
+          Elige Tu Estilo y Personaliza
+
         </Typography>
         <Typography
           variant="h2"
@@ -112,7 +113,7 @@ export default function FeaturesSection() {
             animation: 'fadeIn 1s ease-out 0.2s backwards',
           }}
         >
-          Your Online Cards and Invitations
+          Envialo Por WhatsApp o Email
         </Typography>
 
         <Stack

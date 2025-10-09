@@ -10,7 +10,7 @@ import HomePage from './pages/HomePage';
 import InvitationsPage from './pages/InvitationsPage';
 import ProductDetailPage from './pages/ProductDetailPage';
 import ContactPage from './pages/ContactPage';
-import type { Invitation, CategoryItem } from './types/invitation';
+import type {CategoryItem } from './types/invitation';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<string>('home');
@@ -44,11 +44,6 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleNavigateToInvitations = () => {
-    setSelectedCategory(undefined);
-    handleNavigate('invitations');
-  };
-
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
@@ -56,7 +51,7 @@ export default function App() {
         <Navigation currentPage={currentPage} onNavigate={handleNavigate} />
         
         {currentPage === 'home' && (
-          <HomePage onCategorySelect={handleCategorySelect} />
+          <HomePage onCategorySelect={handleCategorySelect} onNavigate={handleNavigate} />
         )}
         
         {currentPage === 'invitations' && (

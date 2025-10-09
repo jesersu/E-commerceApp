@@ -1,7 +1,7 @@
-import { Box, Container, Typography, TextField, Button, Stack } from '@mui/material';
+import { Box, Container, Typography, Button, Stack } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-const HeroContainer = styled(Box)(({ theme }) => ({
+const HeroContainer = styled(Box)(() => ({
   minHeight: '100vh',
   display: 'flex',
   alignItems: 'center',
@@ -40,30 +40,34 @@ const MockupImage = styled('img')({
   },
 });
 
-const EmailInput = styled(TextField)(({ theme }) => ({
-  backgroundColor: '#FFFFFF',
-  borderRadius: '8px',
-  '& .MuiOutlinedInput-root': {
-    borderRadius: '8px',
-    '& fieldset': {
-      borderColor: theme.palette.grey[300],
-    },
-    '&:hover fieldset': {
-      borderColor: theme.palette.primary.main,
-    },
-  },
-}));
+// const EmailInput = styled(TextField)(({ theme }) => ({
+//   backgroundColor: '#FFFFFF',
+//   borderRadius: '8px',
+//   '& .MuiOutlinedInput-root': {
+//     borderRadius: '8px',
+//     '& fieldset': {
+//       borderColor: theme.palette.grey[300],
+//     },
+//     '&:hover fieldset': {
+//       borderColor: theme.palette.primary.main,
+//     },
+//   },
+// }));
 
-export default function HeroSection() {
+interface HeroSectionProps {
+  onNavigate?: (page: string) => void;
+}
+
+export default function HeroSection({ onNavigate }: HeroSectionProps) {
   return (
     <HeroContainer>
       <DecorativeLeaf
-        src="https://images.unsplash.com/photo-1617173944883-6ffbd35d584d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTAwNDR8MHwxfHNlYXJjaHw2fHxtb25zdGVyYSUyMGxlYWYlMjB0cm9waWNhbCUyMHBsYW50fGVufDB8Mnx8Z3JlZW58MTc1OTc2MjY1Mnww&ixlib=rb-4.1.0&q=85"
+        src="https://th.bing.com/th/id/R.d72e4f2ade1b04c03e976473db1cfb6a?rik=LoDUh08vfdy39g&riu=http%3a%2f%2fpluspng.com%2fimg-png%2fwedding-png-hd-free-download-wedding-png-hd-png-image-1775.png&ehk=qm%2fyQkYJGXIR%2bGwFGXPqN9r0P4vEpR8KmcrezQerGiE%3d&risl=&pid=ImgRaw&r=0"
         alt="Hayley Maxwell on Unsplash"
         style={{ top: '10%', right: '5%', width: '150px', height: 'auto' }}
       />
       <DecorativeLeaf
-        src="https://images.unsplash.com/photo-1589998772499-f1421f6085bd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTAwNDR8MHwxfHNlYXJjaHwxMHx8bW9uc3RlcmElMjBsZWFmJTIwdHJvcGljYWwlMjBwbGFudHxlbnwwfDJ8fGdyZWVufDE3NTk3NjI2NTJ8MA&ixlib=rb-4.1.0&q=85"
+        src="https://w7.pngwing.com/pngs/815/473/png-transparent-wedding-wedding.png"
         alt="Xinyi Zhang on Unsplash"
         style={{ bottom: '15%', left: '5%', width: '120px', height: 'auto', animationDelay: '2s' }}
       />
@@ -76,13 +80,13 @@ export default function HeroSection() {
         >
           <Box sx={{ flex: 1, position: 'relative', width: '100%' }}>
             <MockupImage
-              src="https://images.unsplash.com/photo-1641630376356-fb9e646b0ea4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTAwNDR8MHwxfHNlYXJjaHwxfHx0YWJsZXQlMjBpbnZpdGF0aW9uJTIwbW9ja3VwJTIwZGV2aWNlfGVufDB8MHx8fDE3NTk3NjY2MzF8MA&ixlib=rb-4.1.0&q=85"
+              src="https://i.pinimg.com/1200x/dd/cb/28/ddcb28ad783f66cae3952007f1d49050.jpg"
               alt="Sahand Babali on Unsplash - Modern tablet or laptop device mockup showing an elegant invitation card"
               style={{ width: '100%', height: 'auto' }}
             />
             <Box
               component="img"
-              src="https://images.unsplash.com/photo-1547782211-7032f884dcd3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTAwNDR8MHwxfHNlYXJjaHwxfHxnb2xkJTIwY2xpcCUyMHN0YXRpb25lcnklMjBvZmZpY2V8ZW58MHwyfHx5ZWxsb3d8MTc1OTc2NjYzMXww&ixlib=rb-4.1.0&q=85"
+              src="https://th.bing.com/th/id/R.0d29a11a2e6fb6c0970906c4429d37c3?rik=j5mn2bain03Ljw&riu=http%3a%2f%2fpngimg.com%2fuploads%2fwedding%2fwedding_PNG19516.png&ehk=wrGOpFBK9BuqsxtTEk0uX5wJG0lSqC7vh3qplcLHtiQ%3d&risl=&pid=ImgRaw&r=0"
               alt="Lilibeth Bustos Linares on Unsplash"
               sx={{
                 position: 'absolute',
@@ -105,7 +109,7 @@ export default function HeroSection() {
                 animation: 'fadeIn 1s ease-out 0.3s backwards',
               }}
             >
-              Make & Send Your Online Invitation
+              Elige & Envia Tu Invitacion Digital
             </Typography>
             <Typography
               variant="h2"
@@ -115,7 +119,7 @@ export default function HeroSection() {
                 animation: 'fadeIn 1s ease-out 0.5s backwards',
               }}
             >
-              In Minutes. Easy, Real-Time RSVP Tracking.
+              Personaliza tus invitacioes con tu canción favorita, fotos y más.
             </Typography>
             <Typography
               variant="body1"
@@ -126,10 +130,28 @@ export default function HeroSection() {
                 animation: 'fadeIn 1s ease-out 0.7s backwards',
               }}
             >
-              Enjoy One-of-a-kind Designs, RSVP Tracking, & More.
+              Diseños modernos y elegantes para cada ocasión especial.
             </Typography>
-
-            <Stack
+            <Button
+                variant="contained"
+                size="large"
+                onClick={() => onNavigate?.('invitations')}
+                sx={{
+                  backgroundColor: 'primary.main',
+                  color: 'white',
+                  px: 4,
+                  py: 1.5,
+                  borderRadius: '8px',
+                  fontWeight: 600,
+                  whiteSpace: 'nowrap',
+                  '&:hover': {
+                    backgroundColor: 'primary.dark',
+                  },
+                }}
+              >
+                Ver Diseños
+              </Button>
+            {/* <Stack
               direction={{ xs: 'column', sm: 'row' }}
               spacing={2}
               sx={{
@@ -164,7 +186,7 @@ export default function HeroSection() {
               >
                 Get Started
               </Button>
-            </Stack>
+            </Stack> */}
           </Box>
         </Stack>
       </Container>

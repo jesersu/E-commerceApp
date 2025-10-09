@@ -31,14 +31,22 @@ export const categoryMockData: CategoryData = {
   "wedding": [
     {
       "images": [
-        "https://images.unsplash.com/photo-1581985673473-0784a7a44e39?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTAwNDR8MHwxfHNlYXJjaHwxfHx3YXRlcmNvbG9yJTIwaW52aXRhdGlvbiUyMGJsdWUlMjBwaW5rJTIwYWJzdHJhY3R8ZW58MHwxfHxibHVlfDE3NTk3NjY2MzJ8MA&ixlib=rb-4.1.0&q=85",
-        "https://images.unsplash.com/photo-1570475805513-cc33faf86223?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTAwNDR8MHwxfHNlYXJjaHw4fHx3YXRlcmNvbG9yJTIwaW52aXRhdGlvbiUyMGJsdWUlMjBwaW5rJTIwYWJzdHJhY3R8ZW58MHwxfHxibHVlfDE3NTk3NjY2MzJ8MA&ixlib=rb-4.1.0&q=85"
+        "https://racncvvjrwcizwvrniba.supabase.co/storage/v1/object/sign/wedding/wedding-elegante-1.jpeg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV81MzkyMjE2MS0wY2IxLTRjZjItODQ5OS0yZDJjNDY1OTU0ZWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ3ZWRkaW5nL3dlZGRpbmctZWxlZ2FudGUtMS5qcGVnIiwiaWF0IjoxNzU5OTcyMjg1LCJleHAiOjE3OTE1MDgyODV9.LAOped8oAiejqC0wcQPHKXc46AokB6vzDC_rO5FHNLM",
+        "https://racncvvjrwcizwvrniba.supabase.co/storage/v1/object/sign/wedding/wedding-elegante-2.jpeg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV81MzkyMjE2MS0wY2IxLTRjZjItODQ5OS0yZDJjNDY1OTU0ZWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ3ZWRkaW5nL3dlZGRpbmctZWxlZ2FudGUtMi5qcGVnIiwiaWF0IjoxNzU5OTcyMzcyLCJleHAiOjE3OTE1MDgzNzJ9.iu727AlRbQ6s73rR7m15i9dr4PFbEzT3Ec_8M53Kt0g",
+        "https://racncvvjrwcizwvrniba.supabase.co/storage/v1/object/sign/wedding/wedding-elegante-3.jpeg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV81MzkyMjE2MS0wY2IxLTRjZjItODQ5OS0yZDJjNDY1OTU0ZWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ3ZWRkaW5nL3dlZGRpbmctZWxlZ2FudGUtMy5qcGVnIiwiaWF0IjoxNzU5OTcyNDEyLCJleHAiOjE3OTE1MDg0MTJ9.Y2UVDXnj4X3RDJ7PFf-DKPPUdYbeIJeeDuvydMyjdz0",
+        "https://racncvvjrwcizwvrniba.supabase.co/storage/v1/object/sign/wedding/wedding-elegante-4.jpeg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV81MzkyMjE2MS0wY2IxLTRjZjItODQ5OS0yZDJjNDY1OTU0ZWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ3ZWRkaW5nL3dlZGRpbmctZWxlZ2FudGUtNC5qcGVnIiwiaWF0IjoxNzU5OTcyNDI3LCJleHAiOjE3OTE1MDg0Mjd9.DyRNQ1LHyuOJy9U5RN2FVVic_zDKhBoFgw4kilQehq0",
+        "https://racncvvjrwcizwvrniba.supabase.co/storage/v1/object/sign/wedding/wedding-elegante-5.jpeg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV81MzkyMjE2MS0wY2IxLTRjZjItODQ5OS0yZDJjNDY1OTU0ZWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ3ZWRkaW5nL3dlZGRpbmctZWxlZ2FudGUtNS5qcGVnIiwiaWF0IjoxNzU5OTcyNDM5LCJleHAiOjE3OTE1MDg0Mzl9.DAOiI-65rFPLpk9nVDWhZuR8jroSHaWDUE01zfcPmsw",
+        "https://racncvvjrwcizwvrniba.supabase.co/storage/v1/object/sign/wedding/wedding-elegante-6.jpeg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV81MzkyMjE2MS0wY2IxLTRjZjItODQ5OS0yZDJjNDY1OTU0ZWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ3ZWRkaW5nL3dlZGRpbmctZWxlZ2FudGUtNi5qcGVnIiwiaWF0IjoxNzU5OTcyNDQ4LCJleHAiOjE3OTE1MDg0NDh9.S2H2qSsiWzRSXF6Zr7AcFv1ONp15BJ23mtj0-9tV9gs",
+        "https://racncvvjrwcizwvrniba.supabase.co/storage/v1/object/sign/wedding/wedding-elegante-7.jpeg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV81MzkyMjE2MS0wY2IxLTRjZjItODQ5OS0yZDJjNDY1OTU0ZWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ3ZWRkaW5nL3dlZGRpbmctZWxlZ2FudGUtNy5qcGVnIiwiaWF0IjoxNzU5OTcyNDU4LCJleHAiOjE3OTE1MDg0NTh9.nayTGrD07wmctxqtiErxSIcnzw2YNzXGIYsLPxRL3eE",
+        "https://racncvvjrwcizwvrniba.supabase.co/storage/v1/object/sign/wedding/wedding-elegante-8.jpeg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV81MzkyMjE2MS0wY2IxLTRjZjItODQ5OS0yZDJjNDY1OTU0ZWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ3ZWRkaW5nL3dlZGRpbmctZWxlZ2FudGUtOC5qcGVnIiwiaWF0IjoxNzU5OTcyNDc5LCJleHAiOjE3OTE1MDg0Nzl9.LU1Gyp7QubGy8f4J8T882FUwmbnjaoKCeff5X4COo9M",
+        "https://racncvvjrwcizwvrniba.supabase.co/storage/v1/object/sign/wedding/wedding-elegante-9.jpeg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV81MzkyMjE2MS0wY2IxLTRjZjItODQ5OS0yZDJjNDY1OTU0ZWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ3ZWRkaW5nL3dlZGRpbmctZWxlZ2FudGUtOS5qcGVnIiwiaWF0IjoxNzU5OTcyNDg3LCJleHAiOjE3OTE1MDg0ODd9.9ynJFVDFVSu6x82pg2-aDvM947yJJFqFPvmxOcbKvfs",
+        "https://racncvvjrwcizwvrniba.supabase.co/storage/v1/object/sign/wedding/wedding-elegante-10.jpeg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV81MzkyMjE2MS0wY2IxLTRjZjItODQ5OS0yZDJjNDY1OTU0ZWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ3ZWRkaW5nL3dlZGRpbmctZWxlZ2FudGUtMTAuanBlZyIsImlhdCI6MTc1OTk3MjQ5NywiZXhwIjoxNzkxNTA4NDk3fQ.5MipSB3ClWIkh5htqEe5c1WIQwalKTVe3Gz2BtEi1hw"
       ],
       "editable": [
         "Hasta 5 fotos",
-        "Theme-Color",
-        "WhatsApp",
-        "1 video",
+        "Ubicación de la boda Religiosa en Google maps",
+        "Ubicación de la boda Civil en Google maps",
+        "Secciones editables",
         "1 canción"
       ],
       "title": "Sofisticado",
