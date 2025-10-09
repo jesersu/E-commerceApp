@@ -42,16 +42,16 @@ const InvitationCard = styled(Card)(({ theme }) => ({
 }));
 
 const PhoneMockup = styled(Box)(() => ({
-  width: '100%',
-  maxWidth: '280px',
-  height: '560px',
-  backgroundColor: '#000000',
-  borderRadius: '32px',
-  padding: '8px',
-  margin: '0 auto',
-  position: 'relative',
-  boxShadow: '0 8px 32px rgba(0,0,0,0.3)',
-  overflow: 'hidden',
+   width: '100%',
+   maxWidth: '280px',
+   height: '560px',
+   backgroundColor: '#000000',
+   borderRadius: '32px',
+   padding: '8px',
+   margin: '0 auto',
+   position: 'relative',
+   boxShadow: '0 8px 32px rgba(0,0,0,0.3)',
+   overflow: 'hidden',
   '&::before': {
     content: '""',
     position: 'absolute',
@@ -97,17 +97,17 @@ const SliderImage = styled(Box)<{ image: string; translateX: number }>(({ image,
 }));
 
 const NavigationButton = styled(IconButton)(() => ({
-  position: 'absolute',
-  top: '50%',
-  transform: 'translateY(-50%)',
-  backgroundColor: 'rgba(255, 255, 255, 0.8)',
-  color: '#333',
-  width: '40px',
-  height: '40px',
-  zIndex: 3,
-  '&:hover': {
-    backgroundColor: 'rgba(255, 255, 255, 0.9)',
-  },
+   position: 'absolute',
+   top: '50%',
+   transform: 'translateY(-50%)',
+   backgroundColor: 'rgba(255, 255, 255, 0.9)',
+   color: '#333',
+   width: '40px',
+   height: '40px',
+   zIndex: 3,
+   '&:hover': {
+     backgroundColor: 'rgba(255, 255, 255, 1)',
+   },
 }));
 
 const LeftButton = styled(NavigationButton)(() => ({
@@ -187,7 +187,7 @@ interface SliderProps {
   images: string[];
 }
 
-const categories = ['Wedding', 'Business', 'Birthday Party', 'Christmas', 'Other'];
+const categories = ['Matrimonios', 'Negocios', 'Cumpleaños', 'Navidad', 'Otros'];
 
 const ImageSlider: React.FC<SliderProps> = ({ images }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -271,10 +271,12 @@ export default function InvitationsPage({ onSelectInvitation, selectedCategory }
           gridTemplateColumns: {
             xs: '1fr',
             sm: 'repeat(2, 1fr)',
-            md: 'repeat(3, 1fr)'
+            md: 'repeat(3, 1fr)',
+            lg: 'repeat(4, 1fr)'
           },
-          gap: '48px 24px',
+          gap: { xs: '32px 16px', sm: '40px 20px', md: '48px 24px' },
           width: '100%',
+          px: { xs: 1, sm: 2 },
         }}
       >
         {currentCategoryData.map((item, index) => (
@@ -284,34 +286,42 @@ export default function InvitationsPage({ onSelectInvitation, selectedCategory }
             sx={{ animationDelay: `${index * 0.1}s` }}
           >
             <CardContent sx={{ p: 0 }}>
-              <Box sx={{ p: 2, display: 'flex', justifyContent: 'center' }}>
+              <Box sx={{
+                p: { xs: 1.5, sm: 2 },
+                display: 'flex',
+                justifyContent: 'center',
+                backgroundColor: '#f8f9fa',
+                minHeight: { xs: '220px', sm: '280px', md: '320px' }
+              }}>
                 <ImageSlider images={item.images} />
               </Box>
 
-              <Box sx={{ p: 3 }}>
+              <Box sx={{ p: { xs: 2, sm: 2.5, md: 3 } }}>
                 <Typography
                   variant="h6"
                   sx={{
-                    mb: 2,
+                    mb: { xs: 1.5, sm: 2 },
                     fontWeight: 600,
                     textAlign: 'center',
-                    fontSize: '1.1rem'
+                    fontSize: { xs: '1rem', sm: '1.1rem' },
+                    lineHeight: 1.3
                   }}
                 >
                   {item.title}
                 </Typography>
 
-                <Box sx={{ mb: 3 }}>
+                <Box sx={{ mb: { xs: 2, sm: 3 } }}>
                   {item.editable.map((feature, idx) => (
                     <Typography
                       key={idx}
                       variant="body2"
                       sx={{
-                        fontSize: '0.8rem',
+                        fontSize: { xs: '0.75rem', sm: '0.8rem' },
                         color: 'text.secondary',
                         mb: 0.5,
                         display: 'flex',
                         alignItems: 'center',
+                        lineHeight: 1.4,
                         '&:before': {
                           content: '"✓"',
                           color: 'primary.main',
@@ -331,23 +341,33 @@ export default function InvitationsPage({ onSelectInvitation, selectedCategory }
                     textAlign: 'center',
                     color: 'primary.main',
                     fontWeight: 700,
-                    mb: 2
+                    mb: { xs: 1.5, sm: 2 },
+                    fontSize: { xs: '1.1rem', sm: '1.25rem' }
                   }}
                 >
                   {item.precio}
                 </Typography>
 
-                <Stack direction="row" spacing={1} justifyContent="center" sx={{ mt: 2 }}>
+                <Stack
+                  direction="row"
+                  spacing={1}
+                  justifyContent="center"
+                  sx={{
+                    mt: { xs: 1.5, sm: 2 },
+                    flexWrap: 'wrap'
+                  }}
+                >
                   <Button
                     variant="outlined"
                     size="small"
                     sx={{
                       borderRadius: '20px',
                       textTransform: 'none',
-                      px: 3,
-                      py: 1,
-                      fontSize: '0.875rem',
+                      px: { xs: 2, sm: 3 },
+                      py: { xs: 0.75, sm: 1 },
+                      fontSize: { xs: '0.8rem', sm: '0.875rem' },
                       fontWeight: 500,
+                      minWidth: { xs: 'auto', sm: 'auto' },
                     }}
                   >
                     Images
@@ -358,10 +378,11 @@ export default function InvitationsPage({ onSelectInvitation, selectedCategory }
                     sx={{
                       borderRadius: '20px',
                       textTransform: 'none',
-                      px: 3,
-                      py: 1,
-                      fontSize: '0.875rem',
+                      px: { xs: 2, sm: 3 },
+                      py: { xs: 0.75, sm: 1 },
+                      fontSize: { xs: '0.8rem', sm: '0.875rem' },
                       fontWeight: 500,
+                      minWidth: { xs: 'auto', sm: 'auto' },
                     }}
                   >
                     color
@@ -372,63 +393,105 @@ export default function InvitationsPage({ onSelectInvitation, selectedCategory }
           </InvitationCard>
         ))}
 
-        <AddDesignCard sx={{ animationDelay: `${currentCategoryData.length * 0.1}s` }}>
-          <Box sx={{ textAlign: 'center', p: 4 }}>
-            <AddCircleOutlineOutlinedIcon
-              sx={{ fontSize: '3rem', color: 'primary.main', mb: 2 }}
-            />
-            <Typography variant="h6" color="primary.main" sx={{ fontWeight: 600 }}>
-              Agregar mi propio diseño aquí
-            </Typography>
-          </Box>
-        </AddDesignCard>
+        <AddDesignCard sx={{
+           animationDelay: `${currentCategoryData.length * 0.1}s`,
+           minHeight: { xs: '280px', sm: '300px', md: '320px' }
+         }}>
+           <Box sx={{
+             textAlign: 'center',
+             p: { xs: 3, sm: 4 },
+             height: '100%',
+             display: 'flex',
+             flexDirection: 'column',
+             justifyContent: 'center'
+           }}>
+             <AddCircleOutlineOutlinedIcon
+               sx={{
+                 fontSize: { xs: '2.5rem', sm: '3rem' },
+                 color: 'primary.main',
+                 mb: { xs: 1.5, sm: 2 }
+               }}
+             />
+             <Typography
+               variant="h6"
+               color="primary.main"
+               sx={{
+                 fontWeight: 600,
+                 fontSize: { xs: '1rem', sm: '1.1rem' }
+               }}
+             >
+               Agregar mi propio diseño aquí
+             </Typography>
+           </Box>
+         </AddDesignCard>
       </Box>
     );
   };
 
   return (
-    <Box sx={{ py: { xs: 6, md: 10 }, backgroundColor: '#FFFFFF', minHeight: '100vh', mt: { xs: '64px', md: '80px' } }}>
-      <Container maxWidth="xl">
-        <Typography
-          variant="h3"
-          sx={{
-            mb: 4,
-            fontSize: { xs: '2rem', md: '2.5rem' },
-            fontWeight: 700,
-            textAlign: 'center',
-            animation: 'fadeIn 0.8s ease-out',
-          }}
-        >
-          Invitaciones Digitales
-        </Typography>
+     <Box sx={{
+       py: { xs: 4, sm: 6, md: 8 },
+       backgroundColor: '#FFFFFF',
+       minHeight: '100vh',
+       mt: { xs: '64px', md: '80px' }
+     }}>
+       <Container maxWidth="xl" sx={{ px: { xs: 2, sm: 3 } }}>
+         <Typography
+           variant="h3"
+           sx={{
+             mb: { xs: 3, sm: 4 },
+             fontSize: { xs: '1.75rem', sm: '2.25rem', md: '2.5rem' },
+             fontWeight: 700,
+             textAlign: 'center',
+             lineHeight: 1.2,
+             animation: 'fadeIn 0.8s ease-out',
+           }}
+         >
+           Invitaciones Digitales
+         </Typography>
 
-        <Typography
-          variant="body1"
-          color="text.secondary"
-          sx={{
-            mb: 4,
-            maxWidth: '800px',
-            mx: 'auto',
-            textAlign: 'center',
-            fontSize: { xs: '1rem', md: '1.125rem' },
-            animation: 'fadeIn 1s ease-out 0.2s backwards',
-          }}
-        >
-          Explora nuestra colección de diseños de invitaciones hermosas. Desde elegantes invitaciones de boda hasta tarjetas divertidas de cumpleaños, encuentra el diseño perfecto para tu ocasión especial.
-        </Typography>
+         <Typography
+           variant="body1"
+           color="text.secondary"
+           sx={{
+             mb: { xs: 3, sm: 4 },
+             maxWidth: '800px',
+             mx: 'auto',
+             textAlign: 'center',
+             fontSize: { xs: '0.95rem', sm: '1rem', md: '1.125rem' },
+             lineHeight: { xs: 1.6, sm: 1.7 },
+             animation: 'fadeIn 1s ease-out 0.2s backwards',
+           }}
+         >
+           Explora nuestra colección de diseños de invitaciones hermosas. Desde elegantes invitaciones de boda hasta tarjetas divertidas de cumpleaños, encuentra el diseño perfecto para tu ocasión especial.
+         </Typography>
 
-        <Box sx={{ mb: 4 }}>
-          <StyledTabs
-            value={activeTab}
-            onChange={handleTabChange}
-            variant="fullWidth"
-            sx={{ mb: 2 }}
-          >
-            {categories.map((category) => (
-              <StyledTab key={category} label={category} />
-            ))}
-          </StyledTabs>
-        </Box>
+        <Box sx={{ mb: { xs: 3, sm: 4 }, overflowX: 'auto' }}>
+           <StyledTabs
+             value={activeTab}
+             onChange={handleTabChange}
+             variant="scrollable"
+             scrollButtons="auto"
+             sx={{
+               mb: 2,
+               minHeight: { xs: '48px', sm: '56px' },
+               '& .MuiTabs-flexContainer': {
+                 justifyContent: { xs: 'flex-start', sm: 'center' }
+               }
+             }}
+           >
+             {categories.map((category) => (
+               <StyledTab
+                 key={category}
+                 label={category}
+                 sx={{
+                   minWidth: { xs: 'auto', sm: '120px' },
+                   fontSize: { xs: '0.9rem', sm: '1rem' }
+                 }}
+               />
+             ))}
+           </StyledTabs>
+         </Box>
 
         {getTabContent()}
       </Container>

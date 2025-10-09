@@ -181,7 +181,7 @@ export default function Navigation({ currentPage, onNavigate }: NavigationProps)
                 py: 1.5,
               }}
             >
-              Invitations
+              Invitaciones
             </Button>
             <Button
               fullWidth
@@ -194,7 +194,7 @@ export default function Navigation({ currentPage, onNavigate }: NavigationProps)
                 py: 1.5,
               }}
             >
-              Contact Us
+              Contactanos
             </Button>
             <Button
               fullWidth

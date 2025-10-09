@@ -61,7 +61,7 @@ export default function Footer() {
 
           <Stack direction="row" spacing={1} alignItems="center">
             <LanguageOutlinedIcon sx={{ fontSize: '1.25rem' }} />
-            <Typography variant="body2">English</Typography>
+            <Typography variant="body2">Español</Typography>
           </Stack>
 
           <Stack 
@@ -70,23 +70,23 @@ export default function Footer() {
             flexWrap="wrap"
             justifyContent={{ xs: 'center', md: 'flex-start' }}
           >
-            <FooterLink href="#">About</FooterLink>
-            <FooterLink href="#">Designs</FooterLink>
+            <FooterLink href="#">Nosotros</FooterLink>
+            <FooterLink href="#">Diseños</FooterLink>
             <FooterLink href="#">Blog</FooterLink>
-            <FooterLink href="#">Career</FooterLink>
-            <FooterLink href="#">Affiliate</FooterLink>
-            <FooterLink href="#">Privacy</FooterLink>
-            <FooterLink href="#">Terms</FooterLink>
-            <FooterLink href="#">Contact us</FooterLink>
+            {/* <FooterLink href="#">Career</FooterLink> */}
+            {/* <FooterLink href="#">Affiliate</FooterLink> */}
+            <FooterLink href="#">Privacidad</FooterLink>
+            <FooterLink href="#">Terminos y Condiciones</FooterLink>
+            <FooterLink href="#">Contáctanos</FooterLink>
           </Stack>
 
           <Stack direction="row" spacing={1}>
             <IconButton size="small" sx={{ color: 'white' }}>
               <FacebookOutlinedIcon />
             </IconButton>
-            <IconButton size="small" sx={{ color: 'white' }}>
+            {/* <IconButton size="small" sx={{ color: 'white' }}>
               <PinterestIcon />
-            </IconButton>
+            </IconButton> */}
             <IconButton size="small" sx={{ color: 'white' }}>
               <InstagramIcon />
             </IconButton>

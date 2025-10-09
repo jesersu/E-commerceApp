@@ -169,7 +169,7 @@ export default function ProductDetailPage({ invitation, onBack }: ProductDetailP
             },
           }}
         >
-          Back to Invitations
+          Regresar a Invitaciones
         </Button>
 
         <Stack
@@ -227,7 +227,7 @@ export default function ProductDetailPage({ invitation, onBack }: ProductDetailP
                 },
               }}
             >
-              Order via WhatsApp
+              Ordenar por WhatsApp
             </Button>
 
             <Typography
@@ -236,7 +236,7 @@ export default function ProductDetailPage({ invitation, onBack }: ProductDetailP
               align="center"
               sx={{ mt: 2 }}
             >
-              Get instant response and personalized assistance
+              También puedes contactarnos por email si lo prefieres. invitaciones-pro@gmail.com
             </Typography>
           </Box>
         </Stack>

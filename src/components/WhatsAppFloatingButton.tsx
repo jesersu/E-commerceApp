@@ -40,8 +40,8 @@ const FloatingButton = styled(Fab)(({ theme }) => ({
 
 export default function WhatsAppFloatingButton() {
   const handleClick = () => {
-    const message = encodeURIComponent('Hi! I would like to know more about your invitation services.');
-    window.open(`https://wa.me/?text=${message}`, '_blank');
+    const message = encodeURIComponent('Hola! quiero más información sobre sus invitaciones digitales.');
+    window.open(`https://wa.me/51997607135?text=${message}`, '_blank');
   };
 
   return (

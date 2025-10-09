@@ -123,7 +123,7 @@ export default function ContactSection() {
 
             <StyledTextField
               fullWidth
-              label="Direccion de Email"
+              label="Tu Direccion de Email"
               type="email"
               value={formData.email}
               onChange={handleChange('email')}
@@ -180,7 +180,7 @@ export default function ContactSection() {
             fontWeight: 600,
           }}
         >
-          Or Call Us
+          O llamanos
         </Typography>
         <Typography
           variant="h5"
@@ -191,7 +191,7 @@ export default function ContactSection() {
             fontWeight: 600,
           }}
         >
-          1-888-737-5635
+          +51 997 607 135
         </Typography>
       </Container>
 
@@ -206,7 +206,7 @@ export default function ContactSection() {
           severity="success"
           sx={{ width: '100%' }}
         >
-          Thank you! Your message has been sent successfully.
+          Gracias por contactarnos! Te responderemos pronto.
         </Alert>
       </Snackbar>
     </Box>

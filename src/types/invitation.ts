@@ -28,7 +28,7 @@ export interface CategoryData {
 }
 
 export const categoryMockData: CategoryData = {
-  "wedding": [
+  "matrimonios": [
     {
       "images": [
         "https://racncvvjrwcizwvrniba.supabase.co/storage/v1/object/sign/wedding/wedding-elegante-1.jpeg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV81MzkyMjE2MS0wY2IxLTRjZjItODQ5OS0yZDJjNDY1OTU0ZWYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ3ZWRkaW5nL3dlZGRpbmctZWxlZ2FudGUtMS5qcGVnIiwiaWF0IjoxNzU5OTcyMjg1LCJleHAiOjE3OTE1MDgyODV9.LAOped8oAiejqC0wcQPHKXc46AokB6vzDC_rO5FHNLM",
@@ -64,7 +64,7 @@ export const categoryMockData: CategoryData = {
         "1 video",
         "1 canción"
       ],
-      "title": "Anclado",
+      "title": "Achorado",
       "precio": "S/. 100"
     },
     {
