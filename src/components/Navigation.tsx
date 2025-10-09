@@ -119,7 +119,7 @@ export default function Navigation({ currentPage, onNavigate }: NavigationProps)
               },
             }}
           >
-            Get Started
+            WhatsApp
           </Button>
 
           {/* Mobile Menu Button */}
@@ -211,7 +211,7 @@ export default function Navigation({ currentPage, onNavigate }: NavigationProps)
                 },
               }}
             >
-              Get Started
+              WhatsApp
             </Button>
           </Stack>
         </Box>

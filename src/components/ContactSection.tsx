@@ -87,7 +87,7 @@ export default function ContactSection() {
             fontWeight: 700,
           }}
         >
-          Get In Touch
+          Mantengamonos en Contacto
         </Typography>
         <Typography
           variant="body1"
@@ -95,7 +95,7 @@ export default function ContactSection() {
           color="text.secondary"
           sx={{ mb: 6, fontSize: { xs: '1rem', md: '1.125rem' } }}
         >
-          Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+          Tienes alguna pregunta o necesitas ayuda? Envíanos un mensaje y nos pondremos en contacto contigo lo antes posible.
         </Typography>
 
         <Box
@@ -111,7 +111,7 @@ export default function ContactSection() {
           <Stack spacing={3}>
             <StyledTextField
               fullWidth
-              label="Your Name"
+              label="Tu Nombre"
               value={formData.name}
               onChange={handleChange('name')}
               error={!!errors.name}
@@ -123,7 +123,7 @@ export default function ContactSection() {
 
             <StyledTextField
               fullWidth
-              label="Email Address"
+              label="Direccion de Email"
               type="email"
               value={formData.email}
               onChange={handleChange('email')}
@@ -136,7 +136,7 @@ export default function ContactSection() {
 
             <StyledTextField
               fullWidth
-              label="Your Message"
+              label="Tu Mensaje"
               multiline
               rows={5}
               value={formData.message}
