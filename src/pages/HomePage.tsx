@@ -4,16 +4,11 @@ import CategoriesSection from '../components/CategoriesSection';
 import FeaturesSection from '../components/FeaturesSection';
 // import BlogSection from '../components/BlogSection';
 
-interface HomePageProps {
-  onCategorySelect: (category: string) => void;
-  onNavigate?: (page: string) => void;
-}
-
-export default function HomePage({ onCategorySelect, onNavigate }: HomePageProps) {
+export default function HomePage() {
   return (
     <Box>
-      <HeroSection onNavigate={onNavigate} />
-      <CategoriesSection onCategorySelect={onCategorySelect} />
+      <HeroSection />
+      <CategoriesSection />
       <FeaturesSection />
       {/* <BlogSection /> */}
     </Box>

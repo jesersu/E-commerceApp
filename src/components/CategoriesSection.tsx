@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { Box, Container, Typography, Card, CardContent, Stack } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import ConnectWithoutContactOutlinedIcon from '@mui/icons-material/ConnectWithoutContactOutlined';
@@ -6,6 +7,7 @@ import CakeOutlinedIcon from '@mui/icons-material/CakeOutlined';
 import CardGiftcardOutlinedIcon from '@mui/icons-material/CardGiftcardOutlined';
 import CelebrationOutlinedIcon from '@mui/icons-material/CelebrationOutlined';
 import ChevronRightOutlinedIcon from '@mui/icons-material/ChevronRightOutlined';
+import type { CategoryKey } from '../data/invitations';
 
 const CategoryCard = styled(Card)(({ theme }) => ({
    border: `1px solid ${theme.palette.grey[200]}`,
@@ -54,6 +56,15 @@ const IconWrapper = styled(Box)(({ theme }) => ({
   },
 }));
 
+// Map Spanish display titles to English data keys
+const TITLE_TO_KEY: Record<string, CategoryKey> = {
+  'Matrimonios': 'matrimonios',
+  'Negocios': 'business',
+  'Cumpleaños': 'birthday',
+  'Navidad': 'christmas',
+  'Otros': 'other',
+};
+
 const categories = [
   { icon: ConnectWithoutContactOutlinedIcon, title: 'Matrimonios', subtitle: 'Invitación' },
   { icon: BusinessCenterOutlinedIcon, title: 'Negocios', subtitle: 'Invitación' },
@@ -62,19 +73,13 @@ const categories = [
   { icon: CelebrationOutlinedIcon, title: 'Otros', subtitle: 'Dinos tú' },
 ];
 
-interface CategoriesSectionProps {
-  onCategorySelect?: (category: string) => void;
-}
+export default function CategoriesSection() {
+  const navigate = useNavigate();
 
-export default function CategoriesSection({ onCategorySelect }: CategoriesSectionProps) {
-  const handleCategoryClick = (categoryTitle: string) => {
-    if (onCategorySelect) {
-      // Map Birthday to Birthday Party for correct tab navigation
-      if (categoryTitle === 'Birthday') {
-        onCategorySelect('Birthday Party');
-      } else {
-        onCategorySelect(categoryTitle);
-      }
+  const handleCategoryClick = (title: string) => {
+    const key = TITLE_TO_KEY[title];
+    if (key) {
+      navigate(`/invitaciones?categoria=${key}`);
     }
   };
 

@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Box, Container, Typography, Button, Stack, IconButton } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import CheckCircleOutlineOutlinedIcon from '@mui/icons-material/CheckCircleOutlineOutlined';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
-import type { CategoryItem } from '../types/invitation';
+import { getInvitationBySlug } from '../data/invitations';
 
 const PhoneMockup = styled(Box)(() => ({
   width: '100%',
@@ -84,12 +85,6 @@ const RightButton = styled(NavigationButton)(() => ({
   right: '16px',
 }));
 
-
-interface ProductDetailPageProps {
-  invitation: CategoryItem;
-  onBack: () => void;
-}
-
 interface SliderProps {
   images: string[];
 }
@@ -101,7 +96,7 @@ const PhoneImageSlider: React.FC<SliderProps> = ({ images }) => {
     if (images.length > 1) {
       const interval = setInterval(() => {
         setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
-      }, 3000); // Change image every 3 seconds
+      }, 3000);
 
       return () => clearInterval(interval);
     }
@@ -144,7 +139,39 @@ const PhoneImageSlider: React.FC<SliderProps> = ({ images }) => {
   );
 };
 
-export default function ProductDetailPage({ invitation, onBack }: ProductDetailPageProps) {
+export default function ProductDetailPage() {
+  const { slug } = useParams<{ slug: string }>();
+  const navigate = useNavigate();
+  const entry = slug ? getInvitationBySlug(slug) : undefined;
+
+  if (!entry) {
+    return (
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          minHeight: '60vh',
+          textAlign: 'center',
+          py: 8,
+          mt: { xs: '64px', md: '80px' },
+        }}
+      >
+        <Typography variant="h4" sx={{ mb: 2, fontWeight: 600 }}>
+          Invitación no encontrada
+        </Typography>
+        <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
+          El diseño que buscas no existe o fue removido.
+        </Typography>
+        <Button component={Link} to="/invitaciones" variant="contained" size="large">
+          Ver todas las invitaciones
+        </Button>
+      </Box>
+    );
+  }
+
+  const { item: invitation } = entry;
 
   const handleWhatsAppOrder = () => {
     const message = encodeURIComponent(
@@ -158,7 +185,7 @@ export default function ProductDetailPage({ invitation, onBack }: ProductDetailP
       <Container maxWidth="xl">
         <Button
           startIcon={<ArrowBackIosNewIcon />}
-          onClick={onBack}
+          onClick={() => navigate(-1)}
           sx={{
             mb: { xs: 3, md: 4 },
             color: 'text.secondary',

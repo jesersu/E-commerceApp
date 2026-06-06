@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { AppBar, Toolbar, Button, Stack, Container, IconButton, Drawer, Box } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import MenuIcon from '@mui/icons-material/Menu';
@@ -34,14 +35,15 @@ const NavButton = styled(Button)(({ theme }) => ({
   },
 }));
 
-interface NavigationProps {
-  currentPage: string;
-  onNavigate: (page: string) => void;
-}
-
-export default function Navigation({ currentPage, onNavigate }: NavigationProps) {
+export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const isHome = location.pathname === '/';
+  const isInvitations = location.pathname.startsWith('/invitaciones');
+  const isContact = location.pathname === '/contacto';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -56,8 +58,8 @@ export default function Navigation({ currentPage, onNavigate }: NavigationProps)
     setMobileMenuOpen(!mobileMenuOpen);
   };
 
-  const handleMobileNavigate = (page: string) => {
-    onNavigate(page);
+  const handleMobileNavigate = (path: string) => {
+    navigate(path);
     setMobileMenuOpen(false);
   };
 
@@ -65,7 +67,7 @@ export default function Navigation({ currentPage, onNavigate }: NavigationProps)
     <StyledAppBar position="fixed" isScrolled={isScrolled}>
       <Container maxWidth="xl">
         <Toolbar disableGutters sx={{ justifyContent: 'space-between', minHeight: { xs: '64px', md: '80px' } }}>
-          <Logo onClick={() => onNavigate('home')}>Invitaciones PRO</Logo>
+          <Logo onClick={() => navigate('/')}>Invitaciones PRO</Logo>
 
           {/* Desktop Navigation */}
           <Stack
@@ -75,28 +77,28 @@ export default function Navigation({ currentPage, onNavigate }: NavigationProps)
             sx={{ display: { xs: 'none', md: 'flex' } }}
           >
             <NavButton
-              onClick={() => onNavigate('home')}
+              onClick={() => navigate('/')}
               sx={{
-                color: currentPage === 'home' ? 'primary.main' : 'text.primary',
-                fontWeight: currentPage === 'home' ? 600 : 500,
+                color: isHome ? 'primary.main' : 'text.primary',
+                fontWeight: isHome ? 600 : 500,
               }}
             >
               Home
             </NavButton>
             <NavButton
-              onClick={() => onNavigate('invitations')}
+              onClick={() => navigate('/invitaciones')}
               sx={{
-                color: currentPage === 'invitations' || currentPage === 'product-detail' ? 'primary.main' : 'text.primary',
-                fontWeight: currentPage === 'invitations' || currentPage === 'product-detail' ? 600 : 500,
+                color: isInvitations ? 'primary.main' : 'text.primary',
+                fontWeight: isInvitations ? 600 : 500,
               }}
             >
               Invitaciones
             </NavButton>
             <NavButton
-              onClick={() => onNavigate('contact')}
+              onClick={() => navigate('/contacto')}
               sx={{
-                color: currentPage === 'contact' ? 'primary.main' : 'text.primary',
-                fontWeight: currentPage === 'contact' ? 600 : 500,
+                color: isContact ? 'primary.main' : 'text.primary',
+                fontWeight: isContact ? 600 : 500,
               }}
             >
               Contactanos
@@ -159,11 +161,11 @@ export default function Navigation({ currentPage, onNavigate }: NavigationProps)
           <Stack spacing={2}>
             <Button
               fullWidth
-              onClick={() => handleMobileNavigate('home')}
+              onClick={() => handleMobileNavigate('/')}
               sx={{
                 justifyContent: 'flex-start',
-                color: currentPage === 'home' ? 'primary.main' : 'text.primary',
-                fontWeight: currentPage === 'home' ? 600 : 500,
+                color: isHome ? 'primary.main' : 'text.primary',
+                fontWeight: isHome ? 600 : 500,
                 fontSize: '1rem',
                 py: 1.5,
               }}
@@ -172,11 +174,11 @@ export default function Navigation({ currentPage, onNavigate }: NavigationProps)
             </Button>
             <Button
               fullWidth
-              onClick={() => handleMobileNavigate('invitations')}
+              onClick={() => handleMobileNavigate('/invitaciones')}
               sx={{
                 justifyContent: 'flex-start',
-                color: currentPage === 'invitations' || currentPage === 'product-detail' ? 'primary.main' : 'text.primary',
-                fontWeight: currentPage === 'invitations' || currentPage === 'product-detail' ? 600 : 500,
+                color: isInvitations ? 'primary.main' : 'text.primary',
+                fontWeight: isInvitations ? 600 : 500,
                 fontSize: '1rem',
                 py: 1.5,
               }}
@@ -185,11 +187,11 @@ export default function Navigation({ currentPage, onNavigate }: NavigationProps)
             </Button>
             <Button
               fullWidth
-              onClick={() => handleMobileNavigate('contact')}
+              onClick={() => handleMobileNavigate('/contacto')}
               sx={{
                 justifyContent: 'flex-start',
-                color: currentPage === 'contact' ? 'primary.main' : 'text.primary',
-                fontWeight: currentPage === 'contact' ? 600 : 500,
+                color: isContact ? 'primary.main' : 'text.primary',
+                fontWeight: isContact ? 600 : 500,
                 fontSize: '1rem',
                 py: 1.5,
               }}

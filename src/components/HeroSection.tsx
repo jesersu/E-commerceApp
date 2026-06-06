@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { Box, Container, Typography, Button, Stack } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
@@ -40,25 +41,9 @@ const MockupImage = styled('img')({
   },
 });
 
-// const EmailInput = styled(TextField)(({ theme }) => ({
-//   backgroundColor: '#FFFFFF',
-//   borderRadius: '8px',
-//   '& .MuiOutlinedInput-root': {
-//     borderRadius: '8px',
-//     '& fieldset': {
-//       borderColor: theme.palette.grey[300],
-//     },
-//     '&:hover fieldset': {
-//       borderColor: theme.palette.primary.main,
-//     },
-//   },
-// }));
+export default function HeroSection() {
+  const navigate = useNavigate();
 
-interface HeroSectionProps {
-  onNavigate?: (page: string) => void;
-}
-
-export default function HeroSection({ onNavigate }: HeroSectionProps) {
   return (
     <HeroContainer>
       <DecorativeLeaf
@@ -73,9 +58,9 @@ export default function HeroSection({ onNavigate }: HeroSectionProps) {
       />
 
       <Container maxWidth="xl">
-        <Stack 
-          direction={{ xs: 'column-reverse', md: 'row' }} 
-          spacing={{ xs: 4, md: 8 }} 
+        <Stack
+          direction={{ xs: 'column-reverse', md: 'row' }}
+          spacing={{ xs: 4, md: 8 }}
           alignItems="center"
         >
           <Box sx={{ flex: 1, position: 'relative', width: '100%' }}>
@@ -133,60 +118,24 @@ export default function HeroSection({ onNavigate }: HeroSectionProps) {
               Diseños modernos y elegantes para cada ocasión especial.
             </Typography>
             <Button
-                variant="contained"
-                size="large"
-                onClick={() => onNavigate?.('invitations')}
-                sx={{
-                  backgroundColor: 'primary.main',
-                  color: 'white',
-                  px: 4,
-                  py: 1.5,
-                  borderRadius: '8px',
-                  fontWeight: 600,
-                  whiteSpace: 'nowrap',
-                  '&:hover': {
-                    backgroundColor: 'primary.dark',
-                  },
-                }}
-              >
-                Ver Diseños
-              </Button>
-            {/* <Stack
-              direction={{ xs: 'column', sm: 'row' }}
-              spacing={2}
+              variant="contained"
+              size="large"
+              onClick={() => navigate('/invitaciones')}
               sx={{
-                animation: 'fadeIn 1s ease-out 0.9s backwards',
-                '@keyframes fadeIn': {
-                  from: { opacity: 0 },
-                  to: { opacity: 1 },
+                backgroundColor: 'primary.main',
+                color: 'white',
+                px: 4,
+                py: 1.5,
+                borderRadius: '8px',
+                fontWeight: 600,
+                whiteSpace: 'nowrap',
+                '&:hover': {
+                  backgroundColor: 'primary.dark',
                 },
               }}
             >
-              <EmailInput
-                placeholder="Your Email Address"
-                variant="outlined"
-                fullWidth
-                sx={{ maxWidth: { xs: '100%', sm: '400px' } }}
-              />
-              <Button
-                variant="contained"
-                size="large"
-                sx={{
-                  backgroundColor: 'primary.main',
-                  color: 'white',
-                  px: 4,
-                  py: 1.5,
-                  borderRadius: '8px',
-                  fontWeight: 600,
-                  whiteSpace: 'nowrap',
-                  '&:hover': {
-                    backgroundColor: 'primary.dark',
-                  },
-                }}
-              >
-                Get Started
-              </Button>
-            </Stack> */}
+              Ver Diseños
+            </Button>
           </Box>
         </Stack>
       </Container>

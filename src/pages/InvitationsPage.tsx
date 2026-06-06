@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Box,
   Container,
@@ -15,7 +16,9 @@ import { styled } from '@mui/material/styles';
 import AddCircleOutlineOutlinedIcon from '@mui/icons-material/AddCircleOutlineOutlined';
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
-import { categoryMockData } from '../types/invitation';
+import { categoryMockData, CATEGORY_KEYS, CATEGORY_LABELS, slugForItem } from '../data/invitations';
+import type { CategoryKey } from '../data/invitations';
+import type { CategoryItem } from '../types/invitation';
 
 const InvitationCard = styled(Card)(({ theme }) => ({
   borderRadius: '16px',
@@ -171,23 +174,9 @@ const AddDesignCard = styled(Card)(({ theme }) => ({
   },
 }));
 
-interface CategoryItem {
-  images: string[];
-  editable: string[];
-  title: string;
-  precio: string;
-}
-
-interface InvitationsPageProps {
-  onSelectInvitation: (invitation: CategoryItem) => void;
-  selectedCategory?: string;
-}
-
 interface SliderProps {
   images: string[];
 }
-
-const categories = ['Matrimonios', 'Negocios', 'Cumpleaños', 'Navidad', 'Otros'];
 
 const ImageSlider: React.FC<SliderProps> = ({ images }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -196,7 +185,7 @@ const ImageSlider: React.FC<SliderProps> = ({ images }) => {
     if (images.length > 1) {
       const interval = setInterval(() => {
         setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
-      }, 3000); // Change image every 3 seconds
+      }, 3000);
 
       return () => clearInterval(interval);
     }
@@ -239,194 +228,28 @@ const ImageSlider: React.FC<SliderProps> = ({ images }) => {
   );
 };
 
-export default function InvitationsPage({ onSelectInvitation, selectedCategory }: InvitationsPageProps) {
-  const [activeTab, setActiveTab] = useState(0);
+export default function InvitationsPage() {
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  // If a category is selected from home page, find the corresponding tab
-  useEffect(() => {
-    if (selectedCategory) {
-      const tabIndex = categories.findIndex(cat => cat === selectedCategory);
-      if (tabIndex !== -1) {
-        setActiveTab(tabIndex);
-      }
-    }
-  }, [selectedCategory]);
+  // Derive active tab index from the ?categoria= search param
+  const categoriaParam = searchParams.get('categoria') as CategoryKey | null;
+  const activeTabIndex = categoriaParam
+    ? Math.max(CATEGORY_KEYS.indexOf(categoriaParam as CategoryKey), 0)
+    : 0;
 
-  const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
-    setActiveTab(newValue);
+  const handleTabChange = (_event: React.SyntheticEvent, newValue: number) => {
+    const key = CATEGORY_KEYS[newValue];
+    setSearchParams({ categoria: key });
   };
 
-  const getCategoryData = (category: string) => {
-    return categoryMockData[category.toLowerCase()] || [];
+  const handleSelectInvitation = (categoryKey: string, item: CategoryItem) => {
+    const slug = slugForItem(categoryKey, item);
+    navigate(`/invitaciones/${slug}`);
   };
 
-  const getTabContent = () => {
-    const categoryKey = categories[activeTab].toLowerCase();
-    const currentCategoryData = getCategoryData(categoryKey);
-
-    return (
-      <Box
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: {
-            xs: '1fr',
-            sm: 'repeat(2, 1fr)',
-            md: 'repeat(3, 1fr)',
-            lg: 'repeat(4, 1fr)'
-          },
-          gap: { xs: '32px 16px', sm: '40px 20px', md: '48px 24px' },
-          width: '100%',
-          px: { xs: 1, sm: 2 },
-        }}
-      >
-        {currentCategoryData.map((item, index) => (
-          <InvitationCard
-            key={index}
-            onClick={() => onSelectInvitation(item)}
-            sx={{ animationDelay: `${index * 0.1}s` }}
-          >
-            <CardContent sx={{ p: 0 }}>
-              <Box sx={{
-                p: { xs: 1.5, sm: 2 },
-                display: 'flex',
-                justifyContent: 'center',
-                backgroundColor: '#f8f9fa',
-                minHeight: { xs: '220px', sm: '280px', md: '320px' }
-              }}>
-                <ImageSlider images={item.images} />
-              </Box>
-
-              <Box sx={{ p: { xs: 2, sm: 2.5, md: 3 } }}>
-                <Typography
-                  variant="h6"
-                  sx={{
-                    mb: { xs: 1.5, sm: 2 },
-                    fontWeight: 600,
-                    textAlign: 'center',
-                    fontSize: { xs: '1rem', sm: '1.1rem' },
-                    lineHeight: 1.3
-                  }}
-                >
-                  {item.title}
-                </Typography>
-
-                <Box sx={{ mb: { xs: 2, sm: 3 } }}>
-                  {item.editable.map((feature, idx) => (
-                    <Typography
-                      key={idx}
-                      variant="body2"
-                      sx={{
-                        fontSize: { xs: '0.75rem', sm: '0.8rem' },
-                        color: 'text.secondary',
-                        mb: 0.5,
-                        display: 'flex',
-                        alignItems: 'center',
-                        lineHeight: 1.4,
-                        '&:before': {
-                          content: '"✓"',
-                          color: 'primary.main',
-                          mr: 1,
-                          fontWeight: 'bold',
-                        }
-                      }}
-                    >
-                      {feature}
-                    </Typography>
-                  ))}
-                </Box>
-
-                <Typography
-                  variant="h6"
-                  sx={{
-                    textAlign: 'center',
-                    color: 'primary.main',
-                    fontWeight: 700,
-                    mb: { xs: 1.5, sm: 2 },
-                    fontSize: { xs: '1.1rem', sm: '1.25rem' }
-                  }}
-                >
-                  {item.precio}
-                </Typography>
-
-                <Stack
-                  direction="row"
-                  spacing={1}
-                  justifyContent="center"
-                  sx={{
-                    mt: { xs: 1.5, sm: 2 },
-                    flexWrap: 'wrap'
-                  }}
-                >
-                  <Button
-                    variant="outlined"
-                    size="small"
-                    sx={{
-                      borderRadius: '20px',
-                      textTransform: 'none',
-                      px: { xs: 2, sm: 3 },
-                      py: { xs: 0.75, sm: 1 },
-                      fontSize: { xs: '0.8rem', sm: '0.875rem' },
-                      fontWeight: 500,
-                      minWidth: { xs: 'auto', sm: 'auto' },
-                    }}
-                  >
-                    Images
-                  </Button>
-                  <Button
-                    variant="outlined"
-                    size="small"
-                    sx={{
-                      borderRadius: '20px',
-                      textTransform: 'none',
-                      px: { xs: 2, sm: 3 },
-                      py: { xs: 0.75, sm: 1 },
-                      fontSize: { xs: '0.8rem', sm: '0.875rem' },
-                      fontWeight: 500,
-                      minWidth: { xs: 'auto', sm: 'auto' },
-                    }}
-                  >
-                    color
-                  </Button>
-                </Stack>
-              </Box>
-            </CardContent>
-          </InvitationCard>
-        ))}
-
-        <AddDesignCard sx={{
-           animationDelay: `${currentCategoryData.length * 0.1}s`,
-           minHeight: { xs: '280px', sm: '300px', md: '320px' }
-         }}>
-           <Box sx={{
-             textAlign: 'center',
-             p: { xs: 3, sm: 4 },
-             height: '100%',
-             display: 'flex',
-             flexDirection: 'column',
-             justifyContent: 'center'
-           }}>
-             <AddCircleOutlineOutlinedIcon
-               sx={{
-                 fontSize: { xs: '2.5rem', sm: '3rem' },
-                 color: 'primary.main',
-                 mb: { xs: 1.5, sm: 2 }
-               }}
-             />
-             <Typography
-               variant="h6"
-               color="primary.main"
-               sx={{
-                 fontWeight: 600,
-                 fontSize: { xs: '1rem', sm: '1.1rem' }
-               }}
-             >
-               Agregar mi propio diseño aquí
-             </Typography>
-           </Box>
-         </AddDesignCard>
-      </Box>
-    );
-  };
+  const activeKey = CATEGORY_KEYS[activeTabIndex];
+  const currentCategoryData = categoryMockData[activeKey] ?? [];
 
   return (
      <Box sx={{
@@ -468,7 +291,7 @@ export default function InvitationsPage({ onSelectInvitation, selectedCategory }
 
         <Box sx={{ mb: { xs: 3, sm: 4 }, overflowX: 'auto' }}>
            <StyledTabs
-             value={activeTab}
+             value={activeTabIndex}
              onChange={handleTabChange}
              variant="scrollable"
              scrollButtons="auto"
@@ -480,10 +303,10 @@ export default function InvitationsPage({ onSelectInvitation, selectedCategory }
                }
              }}
            >
-             {categories.map((category) => (
+             {CATEGORY_KEYS.map((key) => (
                <StyledTab
-                 key={category}
-                 label={category}
+                 key={key}
+                 label={CATEGORY_LABELS[key]}
                  sx={{
                    minWidth: { xs: 'auto', sm: '120px' },
                    fontSize: { xs: '0.9rem', sm: '1rem' }
@@ -493,7 +316,167 @@ export default function InvitationsPage({ onSelectInvitation, selectedCategory }
            </StyledTabs>
          </Box>
 
-        {getTabContent()}
+        {/* Catalog grid */}
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: {
+              xs: '1fr',
+              sm: 'repeat(2, 1fr)',
+              md: 'repeat(3, 1fr)',
+              lg: 'repeat(4, 1fr)'
+            },
+            gap: { xs: '32px 16px', sm: '40px 20px', md: '48px 24px' },
+            width: '100%',
+            px: { xs: 1, sm: 2 },
+          }}
+        >
+          {currentCategoryData.map((item, index) => (
+            <InvitationCard
+              key={index}
+              onClick={() => handleSelectInvitation(activeKey, item)}
+              sx={{ animationDelay: `${index * 0.1}s` }}
+            >
+              <CardContent sx={{ p: 0 }}>
+                <Box sx={{
+                  p: { xs: 1.5, sm: 2 },
+                  display: 'flex',
+                  justifyContent: 'center',
+                  backgroundColor: '#f8f9fa',
+                  minHeight: { xs: '220px', sm: '280px', md: '320px' }
+                }}>
+                  <ImageSlider images={item.images} />
+                </Box>
+
+                <Box sx={{ p: { xs: 2, sm: 2.5, md: 3 } }}>
+                  <Typography
+                    variant="h6"
+                    sx={{
+                      mb: { xs: 1.5, sm: 2 },
+                      fontWeight: 600,
+                      textAlign: 'center',
+                      fontSize: { xs: '1rem', sm: '1.1rem' },
+                      lineHeight: 1.3
+                    }}
+                  >
+                    {item.title}
+                  </Typography>
+
+                  <Box sx={{ mb: { xs: 2, sm: 3 } }}>
+                    {item.editable.map((feature, idx) => (
+                      <Typography
+                        key={idx}
+                        variant="body2"
+                        sx={{
+                          fontSize: { xs: '0.75rem', sm: '0.8rem' },
+                          color: 'text.secondary',
+                          mb: 0.5,
+                          display: 'flex',
+                          alignItems: 'center',
+                          lineHeight: 1.4,
+                          '&:before': {
+                            content: '"✓"',
+                            color: 'primary.main',
+                            mr: 1,
+                            fontWeight: 'bold',
+                          }
+                        }}
+                      >
+                        {feature}
+                      </Typography>
+                    ))}
+                  </Box>
+
+                  <Typography
+                    variant="h6"
+                    sx={{
+                      textAlign: 'center',
+                      color: 'primary.main',
+                      fontWeight: 700,
+                      mb: { xs: 1.5, sm: 2 },
+                      fontSize: { xs: '1.1rem', sm: '1.25rem' }
+                    }}
+                  >
+                    {item.precio}
+                  </Typography>
+
+                  <Stack
+                    direction="row"
+                    spacing={1}
+                    justifyContent="center"
+                    sx={{
+                      mt: { xs: 1.5, sm: 2 },
+                      flexWrap: 'wrap'
+                    }}
+                  >
+                    <Button
+                      variant="outlined"
+                      size="small"
+                      sx={{
+                        borderRadius: '20px',
+                        textTransform: 'none',
+                        px: { xs: 2, sm: 3 },
+                        py: { xs: 0.75, sm: 1 },
+                        fontSize: { xs: '0.8rem', sm: '0.875rem' },
+                        fontWeight: 500,
+                        minWidth: { xs: 'auto', sm: 'auto' },
+                      }}
+                    >
+                      Images
+                    </Button>
+                    <Button
+                      variant="outlined"
+                      size="small"
+                      sx={{
+                        borderRadius: '20px',
+                        textTransform: 'none',
+                        px: { xs: 2, sm: 3 },
+                        py: { xs: 0.75, sm: 1 },
+                        fontSize: { xs: '0.8rem', sm: '0.875rem' },
+                        fontWeight: 500,
+                        minWidth: { xs: 'auto', sm: 'auto' },
+                      }}
+                    >
+                      color
+                    </Button>
+                  </Stack>
+                </Box>
+              </CardContent>
+            </InvitationCard>
+          ))}
+
+          <AddDesignCard sx={{
+             animationDelay: `${currentCategoryData.length * 0.1}s`,
+             minHeight: { xs: '280px', sm: '300px', md: '320px' }
+           }}>
+             <Box sx={{
+               textAlign: 'center',
+               p: { xs: 3, sm: 4 },
+               height: '100%',
+               display: 'flex',
+               flexDirection: 'column',
+               justifyContent: 'center'
+             }}>
+               <AddCircleOutlineOutlinedIcon
+                 sx={{
+                   fontSize: { xs: '2.5rem', sm: '3rem' },
+                   color: 'primary.main',
+                   mb: { xs: 1.5, sm: 2 }
+                 }}
+               />
+               <Typography
+                 variant="h6"
+                 color="primary.main"
+                 sx={{
+                   fontWeight: 600,
+                   fontSize: { xs: '1rem', sm: '1.1rem' }
+                 }}
+               >
+                 Agregar mi propio diseño aquí
+               </Typography>
+             </Box>
+           </AddDesignCard>
+        </Box>
       </Container>
     </Box>
   );

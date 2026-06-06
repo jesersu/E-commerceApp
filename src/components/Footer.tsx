@@ -2,7 +2,6 @@ import { Box, Container, Typography, Link, Stack, IconButton } from '@mui/materi
 import { styled } from '@mui/material/styles';
 import LanguageOutlinedIcon from '@mui/icons-material/LanguageOutlined';
 import FacebookOutlinedIcon from '@mui/icons-material/FacebookOutlined';
-import PinterestIcon from '@mui/icons-material/Pinterest';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import TwitterIcon from '@mui/icons-material/Twitter';
 import RssFeedOutlinedIcon from '@mui/icons-material/RssFeedOutlined';
